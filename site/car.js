@@ -1,5 +1,6 @@
 // The car at the top of the page. My name is the only wall in its world, and it starts without a map:
 // the lidar finds the letters, and hybrid A* plans on the part of the map that has been seen so far.
+// First it drives around the name to map it. After that, a click sends it somewhere else.
 (() => {
   const box = document.getElementById('map')
   const canvas = document.getElementById('car')
@@ -7,7 +8,8 @@
   const heading = document.getElementById('name')
   const status = document.getElementById('status')
   const button = document.getElementById('go')
-  const greeting = status.textContent
+  const MAPPING = status.textContent
+  const READY = 'The map is done. Click anywhere to change where the car goes.'
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 
   const css = getComputedStyle(document.documentElement)
@@ -31,8 +33,7 @@
   let letters, ink, shade // layers: the whole name, the part that has been seen, and the space around known walls
   let car, path, position, trail, goals, scan
   let glow = 0 // brightness of the lidar, fades after the car stops
-  let replans = 0
-  let asked = false // whether someone has sent the car somewhere
+  let mapping = true // until the first drive is over, clicks do nothing
   let frame = 0
   let lastTime = 0
   let lastScan = 0
@@ -280,7 +281,7 @@
       position = 0
       path = plan(car, goals[0])
       if (path) return true
-      if (asked) status.textContent = 'It can’t find a way there within its turning circle. Try somewhere else.'
+      if (!mapping) status.textContent = 'It can’t find a way there within its turning circle. Try somewhere else.'
     }
     path = null
     return false
@@ -299,17 +300,24 @@
 
   function lookAndReplan() {
     if (!look() || !isBlocked()) return
-    replans++
-    planNext()
+    if (!planNext()) stop()
   }
 
   function arrive() {
     goals.shift()
     if (planNext()) return
+    if (!mapping) status.textContent = 'There. Click anywhere to send it on.'
+    stop()
+  }
+
+  /** The car has nowhere left to go. The first time, that means the map is done. */
+  function stop() {
+    if (!mapping) return
+    mapping = false
     heading.classList.add('seen')
-    if (!asked) return
-    const times = replans === 1 ? 'once' : `${replans} times`
-    status.textContent = replans ? `There. It changed its plan ${times} on the way.` : 'There. Nothing got in the way.'
+    box.classList.add('ready')
+    button.disabled = false
+    status.textContent = READY
   }
 
   function animate(time) {
@@ -349,11 +357,9 @@
       status.textContent = 'Too close to the letters for the car to fit. Try a little further out.'
       return
     }
-    asked = true
-    replans = 0
     goals = [{ x, y }]
     trail = [{ x: car.x, y: car.y }]
-    status.textContent = 'On its way. It changes its plan when the lidar finds something new.'
+    status.textContent = 'On its way.'
     if (planNext()) drive()
     else draw()
   }
@@ -369,16 +375,18 @@
   function start() {
     cancelAnimationFrame(frame)
     frame = 0
-    asked = false
-    status.textContent = greeting
+    mapping = true
+    status.textContent = MAPPING
     heading.classList.remove('seen')
+    box.classList.remove('ready')
+    button.disabled = true
     buildWorld()
     car = { x: 0.04 * width + 14, y: height - 26, a: 0, steer: 0, gear: 1 }
     trail = [{ x: car.x, y: car.y }]
     goals = [{ x: 0.95 * width, y: 0.14 * height }, { x: 0.05 * width + 10, y: 0.14 * height }]
     look()
-    if (planNext()) drive()
-    else draw()
+    if (!planNext()) stop()
+    drive()
   }
 
   // ---- Drawing
@@ -457,11 +465,11 @@
   // ---- Start
 
   box.addEventListener('click', (event) => {
-    if (!car) return
+    if (mapping) return
     const { left, top } = box.getBoundingClientRect()
     send(event.clientX - left, event.clientY - top)
   })
-  button.addEventListener('click', () => car && sendSomewhere())
+  button.addEventListener('click', sendSomewhere)
 
   // Phones change the window height while scrolling, so only a new width builds a new map
   let builtFor = innerWidth
