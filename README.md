@@ -1,39 +1,42 @@
-# 正式主页
+# Formal homepage
 
-Alexander Du 的正式主页，用于学术和求职。一页纸的 CV，加上页边的批注。网址是 <https://alexanderywhdu.github.io/Formal-Homepage/>。纯静态网页，没有构建步骤：双击 `site/index.html` 就能看。
+Alexander Du's homepage for academic and job applications: a one-page CV with notes in the margin. It is live at <https://alexanderywhdu.github.io/Formal-Homepage/>.
 
-只有 `site/` 会发布。`mockups/` 是选方案时的样稿，`docs/design.md` 记着为什么做成这样。
+The site is static and has no build step. Open `site/index.html` in a browser to see it.
 
-## 改内容
+Only `site/` is published. `mockups/` holds the designs that were considered, and `docs/design.md` (in Chinese) explains the choice.
 
-文字全在 `site/index.html`。
+## Edit the content
 
-- **黑字**是 CV，会打印出来。**`<aside>`** 是蓝色批注，不打印；不想写就整个删掉。**`<mark>`** 是批注说的那几个字。
-- **`class="personal"`** 的整段是蓝色的，也不打印：属于个人兴趣，不算 CV，现在是 Writings in Philosophy。
-- **邮箱**：在 `mailto:` 那一行，网址和显示的字两处都要改。
-- **GPA**：在 Education 那一条里，不想公开就删掉那一句。
+All the text is in `site/index.html`.
 
-加一条经历，复制一整块 `<div class="row">`。想让它出现在时间线上，就在 `entry` 那一层写上：
+- **Black text** is the CV. It is what gets printed.
+- **`<aside>`** is a note in blue. It isn't printed. To leave a note out, delete the whole element.
+- **`<mark>`** is the phrase in the CV that a note is about.
+- **`class="personal"`** makes a whole section blue and keeps it off the printed CV. Writings in Philosophy uses it, because it is a personal interest.
+- **The email address** appears twice on the `mailto:` line, in the link and in the text. Change both.
 
-| 属性 | 写什么 |
+To add an entry, copy a whole `<div class="row">` block. To show it on the timeline too, set these attributes on its `entry` element:
+
+| Attribute | Value |
 | --- | --- |
-| `id` | 英文短名，不能重复，时间线点了会跳到这里 |
-| `data-row` | 放在哪一行：`Robotics`、`Machine learning`、`Research`、`Philosophy` |
-| `data-label` | 图上显示的名字，越短越好 |
-| `data-start` | 开始时间，`2026-09` 或 `2026-09-27` |
-| `data-end` | 结束时间，写法一样；还在做就写 `now`；当天就结束的不用写 |
+| `id` | A short name that no other entry uses. The timeline links to it |
+| `data-row` | The line it belongs to: `Robotics`, `Machine learning`, `Research` or `Philosophy` |
+| `data-label` | The name on the chart. Keep it short |
+| `data-start` | When it started, as `2026-09` or `2026-09-27` |
+| `data-end` | When it ended, in the same format, or `now` if it is still going on. Leave it out for something that took a day |
 
-一件事做完以后，把 `now` 改成结束的月份，线就会慢慢平下来。要加一行或者换顺序，改 `id="chart"` 上的 `data-rows`。
+When something is finished, replace `now` with the month it ended, and its line will settle. To add a line or change the order, edit `data-rows` on the element with `id="chart"`.
 
-改完按一下 Print the CV，看看是不是还在一页里。推送到 `main` 以后会自动发布。
+After an edit, use Print the CV to check that it still fits on one page. A push to `main` that changes `site/` publishes the site.
 
-## 文件
+## Files
 
-| 文件 | 内容 |
+| File | Content |
 | --- | --- |
-| `site/index.html` | 全部文字 |
-| `site/style.css` | 样式，最后一段是打印 |
-| `site/car.js` | 开头的小车：雷达、地图、Hybrid A* |
-| `site/timeline.js` | 时间线，从网页里的 `data-` 属性读 |
+| `site/index.html` | All the text |
+| `site/style.css` | Styles. The last block is for print |
+| `site/car.js` | The car at the top: lidar, map and hybrid A* |
+| `site/timeline.js` | The timeline, drawn from the `data-` attributes on the page |
 
-字体是 STIX Two Text，许可见 `site/fonts/OFL.txt`。
+The typeface is STIX Two Text. Its license is in `site/fonts/OFL.txt`.

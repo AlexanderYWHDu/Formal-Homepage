@@ -1,5 +1,5 @@
-# 推送到 main 以后，把 site/ 发布到 GitHub Pages。
-# 第一次用之前，要在仓库的 Settings → Pages 里把 Source 选成 GitHub Actions。
+# Publishes site/ to GitHub Pages after a push to main.
+# The repository needs Settings > Pages > Source set to GitHub Actions.
 name: pages
 
 on:
