@@ -21,8 +21,16 @@
   </div>
   <div class="tip needs-js">
     <p id="status" role="status">Mapping. The car starts without a map, finds my name with its lidar and plans around it.</p>
-    <button id="go" type="button" disabled>Pick a spot for it</button>
+    <div>
+      <button id="go" type="button" disabled>Pick a spot for it</button>
+      <button id="compare" type="button" disabled>Compare planners</button>
+    </div>
   </div>
+  <ul class="planners" id="planners" aria-live="polite" hidden>
+    <li class="hybrid"><b>Hybrid A*</b>: <span data-planner="hybrid"></span>. It knows how tightly the car can turn, so the car drives this one.</li>
+    <li class="grid"><b>A*</b>: <span data-planner="grid"></span>. It treats the car as a point that can turn on the spot.</li>
+    <li class="random"><b>RRT</b>: <span data-planner="random"></span>. It grows a random tree, so it finds a different way every time.</li>
+  </ul>
 </header>
 
 <!--

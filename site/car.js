@@ -1,6 +1,7 @@
 // The car at the top of the page. My name is the only wall in its world, and it starts without a map:
 // the lidar finds the letters, and hybrid A* plans on the part of the map that has been seen so far.
-// First it drives around the name to map it. After that, a click sends it somewhere else.
+// First it drives around the name to map it. After that, a click sends it somewhere else,
+// and Compare planners shows what A* and an RRT would have done on the same trip.
 (() => {
   const box = document.getElementById('map')
   const canvas = document.getElementById('car')
@@ -8,6 +9,8 @@
   const heading = document.getElementById('name')
   const status = document.getElementById('status')
   const button = document.getElementById('go')
+  const compareButton = document.getElementById('compare')
+  const results = document.getElementById('planners')
   const MAPPING = status.textContent
   const READY = 'The map is done. Click anywhere to change where the car goes.'
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -15,6 +18,7 @@
   const css = getComputedStyle(document.documentElement)
   const INK = css.getPropertyValue('--ink').trim()
   const PEN = css.getPropertyValue('--pen').trim()
+  const OTHER = css.getPropertyValue('--other').trim()
 
   const CELL = 6 // px, size of a map cell
   const STEP = CELL * 1.6 // px, length of one arc in the search
@@ -24,6 +28,8 @@
   const RAYS = 240
   const RANGE = 320 // px
   const SCAN_EVERY = 50 // ms
+  const CAR_LENGTH = 28 // px
+  const BRANCH = 26 // px, longest branch of the RRT
 
   let width, height, ratio, columns, rows, narrow, turningRadius
   let solid // the letters, one byte per pixel. Only the lidar and the check on a clicked spot may use it
@@ -33,6 +39,8 @@
   let letters, ink, shade // layers: the whole name, the part that has been seen, and the space around known walls
   let car, path, position, trail, goals, scan
   let glow = 0 // brightness of the lidar, fades after the car stops
+  let comparing = false
+  let others = null // the routes of A* and the RRT for the current trip
   let mapping = true // until the first drive is over, clicks do nothing
   let frame = 0
   let lastTime = 0
@@ -253,7 +261,7 @@
       if (Math.hypot(node.x - goal.x, node.y - goal.y) < 1.5 * CELL) {
         const route = []
         for (let k = node; k; k = k.parent) route.push({ x: k.x, y: k.y, a: k.a, steer: k.steer, gear: k.gear })
-        return route.reverse()
+        return { points: route.reverse(), searched: visited.size }
       }
       for (const gear of [1, -1]) {
         for (const steer of [-1, 0, 1]) {
@@ -273,18 +281,117 @@
     return null
   }
 
+  // ---- Two other planners, for comparison. Both treat the car as a point that can turn on the spot
+
+  /** A* on the cells of the map, with eight directions. */
+  function planOnGrid(from, goal) {
+    const start = cellAt(from.x, from.y)
+    const end = cellAt(goal.x, goal.y)
+    const centerOf = (cell) => ({ x: ((cell % columns) + 0.5) * CELL, y: (Math.floor(cell / columns) + 0.5) * CELL })
+    const target = centerOf(end)
+    const costs = new Float32Array(columns * rows).fill(Infinity)
+    const parents = new Int32Array(columns * rows).fill(-1)
+    const done = new Uint8Array(columns * rows)
+    const queue = createQueue()
+    let searched = 0
+    costs[start] = 0
+    queue.push(0, start)
+    while (queue.size) {
+      const cell = queue.pop()
+      if (done[cell]) continue
+      done[cell] = 1
+      searched++
+      if (cell === end) {
+        const points = [{ x: goal.x, y: goal.y }]
+        for (let k = parents[end]; k !== start && k >= 0; k = parents[k]) points.push(centerOf(k))
+        points.push({ x: from.x, y: from.y })
+        return { points: points.reverse(), searched }
+      }
+      const { x, y } = centerOf(cell)
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const [a, b] = [x + dx * CELL, y + dy * CELL]
+          if (!isFree(a, b)) continue
+          const next = cellAt(a, b)
+          const cost = costs[cell] + CELL * Math.hypot(dx, dy)
+          if (cost >= costs[next]) continue
+          costs[next] = cost
+          parents[next] = cell
+          // The shortest way with eight directions and no walls
+          const [h, v] = [Math.abs(a - target.x), Math.abs(b - target.y)]
+          queue.push(cost + Math.max(h, v) + (Math.SQRT2 - 1) * Math.min(h, v), next)
+        }
+      }
+    }
+    return null
+  }
+
+  /** RRT: grows a tree toward random points until a branch reaches the goal. */
+  function planAtRandom(from, goal) {
+    const tree = [{ x: from.x, y: from.y, parent: null }]
+    for (let searched = 1; searched <= 8000; searched++) {
+      const aim = Math.random() < 0.08 ? goal : { x: Math.random() * width, y: Math.random() * height }
+      const away = ({ x, y }) => Math.hypot(x - aim.x, y - aim.y)
+      const near = tree.reduce((best, node) => (away(node) < away(best) ? node : best))
+      const reach = Math.min(1, BRANCH / (away(near) || 1))
+      const node = { x: near.x + reach * (aim.x - near.x), y: near.y + reach * (aim.y - near.y), parent: near }
+      if (!isClear(near, node)) continue
+      tree.push(node)
+      if (Math.hypot(node.x - goal.x, node.y - goal.y) > BRANCH || !isClear(node, goal)) continue
+      const points = [{ x: goal.x, y: goal.y }]
+      for (let k = node; k; k = k.parent) points.push({ x: k.x, y: k.y })
+      return { points: points.reverse(), searched, tree }
+    }
+    return null
+  }
+
+  function isClear(p, q) {
+    const steps = Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / 3) || 1
+    for (let i = 1; i <= steps; i++) if (!isFree(p.x + (i / steps) * (q.x - p.x), p.y + (i / steps) * (q.y - p.y))) return false
+    return true
+  }
+
+  function compare(route) {
+    const [from, goal] = [car, goals[0]]
+    others = { grid: planOnGrid(from, goal), random: planAtRandom(from, goal) }
+    const describe = (name, result, unit) => {
+      const line = results.querySelector(`[data-planner=${name}]`)
+      if (!result) {
+        line.textContent = 'found no way'
+        return
+      }
+      const { points, searched } = result
+      const length = points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p.x - points[i].x, p.y - points[i].y), 0)
+      line.textContent = `${Math.round(length / CAR_LENGTH)} car lengths, ${searched.toLocaleString('en-US')} ${unit}`
+    }
+    describe('hybrid', route, 'poses searched')
+    describe('grid', others.grid, 'cells searched')
+    describe('random', others.random, 'random points tried')
+    results.hidden = false
+  }
+
+  function setComparing(value) {
+    comparing = value
+    others = null
+    results.hidden = true
+    compareButton.textContent = value ? 'Stop comparing' : 'Compare planners'
+  }
+
   // ---- Driving
 
   /** Plans to the next goal. Goals that can't be reached are dropped. */
   function planNext() {
     for (; goals.length; goals.shift()) {
-      position = 0
-      path = plan(car, goals[0])
-      if (path) return true
+      const route = plan(car, goals[0])
+      if (route) {
+        position = 0
+        path = route.points
+        return route
+      }
       if (!mapping) status.textContent = 'It can’t find a way there within its turning circle. Try somewhere else.'
     }
     path = null
-    return false
+    return null
   }
 
   const isBlocked = () => path.slice(Math.floor(position) + 1).some(({ x, y }) => !isFree(x, y))
@@ -316,7 +423,7 @@
     mapping = false
     heading.classList.add('seen')
     box.classList.add('ready')
-    button.disabled = false
+    button.disabled = compareButton.disabled = false
     status.textContent = READY
   }
 
@@ -340,7 +447,7 @@
   function drive() {
     if (still) {
       while (path) {
-        moveAlong(3)
+        for (let i = 0; i < 3; i++) moveAlong(1)
         lookAndReplan()
         if (path && position >= path.length - 1) arrive()
       }
@@ -360,8 +467,12 @@
     goals = [{ x, y }]
     trail = [{ x: car.x, y: car.y }]
     status.textContent = 'On its way.'
-    if (planNext()) drive()
-    else draw()
+    others = null
+    results.hidden = true
+    const route = planNext()
+    if (!route) return draw()
+    if (comparing) compare(route)
+    drive()
   }
 
   function sendSomewhere() {
@@ -379,7 +490,8 @@
     status.textContent = MAPPING
     heading.classList.remove('seen')
     box.classList.remove('ready')
-    button.disabled = true
+    button.disabled = compareButton.disabled = true
+    setComparing(false)
     buildWorld()
     car = { x: 0.04 * width + 14, y: height - 26, a: 0, steer: 0, gear: 1 }
     trail = [{ x: car.x, y: car.y }]
@@ -406,6 +518,29 @@
     c.beginPath()
     for (const { x, y } of points) c.lineTo(x, y)
     c.stroke()
+  }
+
+  function drawOthers() {
+    const { grid, random } = others
+    c.strokeStyle = OTHER
+    if (random) {
+      c.lineWidth = 0.75
+      c.globalAlpha = 0.35
+      c.beginPath()
+      for (const { x, y, parent } of random.tree) {
+        if (!parent) continue
+        c.moveTo(parent.x, parent.y)
+        c.lineTo(x, y)
+      }
+      c.stroke()
+      c.globalAlpha = 1
+      c.lineWidth = 1.5
+      c.setLineDash([5, 4])
+      drawLine(random.points)
+      c.setLineDash([])
+    }
+    c.lineWidth = 1.5
+    if (grid) drawLine(grid.points)
   }
 
   function drawLidar() {
@@ -446,8 +581,9 @@
     c.clearRect(0, 0, width, height)
     c.drawImage(shade, 0, 0, width, height)
     c.drawImage(ink, 0, 0, width, height)
-    c.strokeStyle = c.fillStyle = PEN
     c.lineJoin = c.lineCap = 'round'
+    if (others) drawOthers()
+    c.strokeStyle = c.fillStyle = PEN
     if (glow) drawLidar()
     c.lineWidth = 2
     drawLine(trail)
@@ -470,6 +606,11 @@
     send(event.clientX - left, event.clientY - top)
   })
   button.addEventListener('click', sendSomewhere)
+  compareButton.addEventListener('click', () => {
+    setComparing(!comparing)
+    status.textContent = comparing ? 'Click anywhere to plan the same trip in three ways.' : READY
+    if (!frame) draw()
+  })
 
   // Phones change the window height while scrolling, so only a new width builds a new map
   let builtFor = innerWidth

@@ -36,7 +36,7 @@ After an edit, use Print the CV to check that it still fits on one page. A push 
 | --- | --- |
 | `site/index.html` | All the text |
 | `site/style.css` | Styles. The last block is for print |
-| `site/car.js` | The car at the top: lidar, map and hybrid A* |
+| `site/car.js` | The car at the top: lidar, map, hybrid A*, and A* and RRT for comparison |
 | `site/timeline.js` | The timeline, drawn from the `data-` attributes on the page |
 
 The typeface is STIX Two Text. Its license is in `site/fonts/OFL.txt`.

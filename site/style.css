@@ -17,6 +17,7 @@
   --soft: #5a5a5a;
   --unseen: #8b909c; /* letters that the car hasn’t found yet */
   --grid: #e4e4e4;
+  --other: #7d828e; /* the planners that the car doesn’t follow */
   --pen: #1a45c8;
   --wash: #e6ecff;
   --side: 32px;
@@ -42,6 +43,13 @@ h1 { position: absolute; top: 50%; right: 0; left: 0; margin: 0; transform: tran
 .tip { display: flex; justify-content: space-between; gap: 24px; max-width: 1160px; margin: 0 auto; padding: 10px var(--side) 0; color: var(--pen); font-style: italic; }
 .tip button { font-style: normal; white-space: nowrap; }
 .tip button:disabled { visibility: hidden; }
+.tip div { display: flex; flex: none; gap: 22px; }
+.planners { max-width: 1160px; margin: 0 auto; padding: 10px var(--side) 0; color: var(--pen); list-style: none; }
+.planners li { position: relative; padding-left: 44px; }
+.planners b { font-weight: 600; }
+.planners li::before { position: absolute; top: 0.72em; left: 0; width: 32px; border-top: 1.5px solid var(--other); content: ''; }
+.planners .hybrid::before { border-top: 2px solid var(--pen); }
+.planners .random::before { border-top-style: dashed; }
 
 /* The CV on the left, the notes on the right */
 main { max-width: 1160px; margin: 0 auto; padding: 40px var(--side) 72px; --cv: 660px; }
@@ -103,7 +111,7 @@ mark { background: none; color: inherit; text-decoration: underline; text-decora
 @media print {
   @page { margin: 12mm 16mm; }
   body { font-size: 10pt; line-height: 1.3; }
-  aside, button, .tip, .personal, .timeline, .map canvas { display: none !important; }
+  aside, button, .tip, .planners, .personal, .timeline, .map canvas { display: none !important; }
   .map { position: static; height: auto; min-height: 0; overflow: visible; }
   .js h1, h1 { position: static; margin: 0 0 4pt; transform: none; color: var(--ink); font-size: 23pt; letter-spacing: -0.01em; text-align: left; }
   main { max-width: none; padding: 0; --cv: none; }
