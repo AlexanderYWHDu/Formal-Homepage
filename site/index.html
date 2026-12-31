@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander Du</title>
+<meta name="description" content="Alexander Du studies computer science and systems engineering at Washington University in St. Louis. Robot learning, motion planning and control.">
+<meta property="og:title" content="Alexander Du">
+<meta property="og:description" content="Robot learning, motion planning and control. Washington University in St. Louis.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header>
+  <div class="map" id="map">
+    <h1 id="name">Alexander Du</h1>
+    <canvas id="car" aria-hidden="true"></canvas>
+  </div>
+  <div class="tip needs-js">
+    <p id="status" role="status">The car has no map. It finds my name with its lidar and plans around it. Click anywhere to send it there.</p>
+    <button id="go" type="button">Pick a spot for it</button>
+  </div>
+</header>
+
+<!--
+  Black text is the CV, <aside> is a note in blue, and <mark> is the phrase that the note is about.
+  An entry with data-row and data-start also appears on the timeline. The README explains how.
+-->
+<main id="page">
+
+  <div class="row">
+    <div class="about">
+      <p>Computer Science and Systems Science &amp; Engineering<br>Washington University in St. Louis</p>
+      <p class="links">
+        <a href="https://github.com/AlexanderYWHDu">github.com/AlexanderYWHDu</a>
+        <!-- <a href="mailto:NAME@example.com">NAME@example.com</a> -->
+        <button class="needs-js" id="notes" type="button">Hide my notes</button>
+        <button class="needs-js" id="print" type="button">Print the CV</button>
+      </p>
+    </div>
+    <aside class="first">The black text is my CV. The blue is what I’d add if you asked. It prints without the blue.</aside>
+  </div>
+
+  <h2>Interests</h2>
+  <div class="row">
+    <div class="entry"><p>Robot learning, motion planning and control.</p></div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="row">
+    <div class="entry">
+      <h3>Washington University in St. Louis <span>Expected May 2029</span></h3>
+      <p>McKelvey School of Engineering. Double major in Computer Science and Systems Science &amp; Engineering. GPA&nbsp;3.96/4.00.</p>
+      <p>Selected courses: Machine Learning and Pattern Classification, Data Structures and Algorithms, Probability, Statistics and Data Analysis, Matrix Algebra, Foundations of Higher Mathematics, <mark>Philosophy of Mind</mark>.</p>
+    </div>
+    <aside>Also on the transcript: Great Philosophers, linguistics, psychology and a class on punishment. The essays are further down.</aside>
+  </div>
+
+  <h2>Research</h2>
+  <div class="row">
+    <div class="entry" id="lab" data-row="Research" data-label="Seáñez Lab" data-start="2026-09" data-end="now">
+      <h3>Undergraduate Research Assistant, Seáñez Lab <span>Sep 2026 – Present</span></h3>
+      <p>Department of Biomedical Engineering. Advisor: Prof. Ismael Seáñez.</p>
+      <p>Assist with EEG and EMG recordings for a noninvasive brain–spine interface designed to <mark>time spinal cord stimulation</mark> to movement intent. Analyze mu and beta band power in MATLAB and detect movement onset with linear discriminant analysis. Help integrate the decoder into the lab’s new software for real-time testing.</p>
+    </div>
+    <aside>Timing is the whole problem. The decoder has to notice that someone means to move early enough for the stimulation to be of use.</aside>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="row">
+    <div class="entry" id="exploration" data-row="Robotics" data-label="Car and notes" data-start="2026-12-23" data-end="now">
+      <h3><b><a href="https://github.com/AlexanderYWHDu/Learning-ROS2">Autonomous home exploration with an Ackermann car</a></b> <span>Dec 2026 – Present</span></h3>
+      <p>ROS 2 car that explores an unmapped home, visits three stations in a set order, and returns. Localization and delivery working in simulation; lidar sensing and <mark>stop decisions verified on the real car</mark>.</p>
+    </div>
+    <aside>Verified as in: it knows when it should stop. It hasn’t driven itself yet, so stopping has been easy.</aside>
+  </div>
+  <div class="row">
+    <div class="entry" id="ackermann">
+      <h3><b><a href="https://github.com/AlexanderYWHDu/Ackerman-Dynamics-and-Control">Ackermann car: dynamics, control and SLAM</a></b> <span>Dec 2026</span></h3>
+      <p>Notes site with full derivations of modeling, LQR, MPC, planning and SLAM, and an <mark>interactive simulator</mark>. Also wrote an <a href="https://github.com/AlexanderYWHDu/ROS2-Tutorial">interactive ROS 2 course</a> in Chinese and English.</p>
+    </div>
+    <aside>There’s a racing game in the notes. You can drive with the keyboard, or write the driver.</aside>
+  </div>
+  <div class="row">
+    <div class="entry" id="terminator" data-row="Robotics" data-label="Terminator" data-start="2026-09-27">
+      <h3><b><a href="https://github.com/eericzhuang/HackWashU-Fly-Me-to-the-Moon">Terminator</a>, HackWashU</b> <span>Sep 2026</span></h3>
+      <p>Recovers handwriting from the grooves a pen leaves on the page below, using four grazing lights, phone photos and photometric stereo. Team project.</p>
+    </div>
+    <aside>The name is the line between day and night on the Moon, where low sunlight makes the craters visible.</aside>
+  </div>
+  <div class="row">
+    <div class="entry" id="induction" data-row="Machine learning" data-label="Induction heads" data-start="2026-07-13" data-end="2026-07-30">
+      <h3><b><a href="https://github.com/AlexanderYWHDu/Induction_Head">Induction heads in GPT-2 small</a></b> <span>Jul 2026</span></h3>
+      <p>Located the induction circuit and checked it <mark>five independent ways</mark>. Ablating five heads raises loss on repeated text from 0.48 to 5.4.</p>
+    </div>
+    <aside>Two things didn’t work. Removing heads one at a time doesn’t reliably show which ones matter, and the weights alone won’t tell you what’s being copied. Both are in the write-up.</aside>
+  </div>
+  <div class="row">
+    <div class="entry" id="wine" data-row="Machine learning" data-label="Wine quality" data-start="2026-12-09" data-end="2026-12-14">
+      <h3>Predicting red wine quality <span>Dec 2026</span></h3>
+      <p>Neural network, SVM and random forest compared with nested cross-validation on six unbalanced classes. Best test accuracy <mark>57.7%</mark>. Course project with two classmates.</p>
+    </div>
+    <aside>Guessing 5 for every wine gets you 42.6%.</aside>
+  </div>
+  <div class="row">
+    <div class="entry" id="tree" data-row="Machine learning" data-label="Dialogue tree" data-start="2026-03">
+      <h3>Dialogue Divergence Tree, HackWashU finalist <span>Mar 2026</span></h3>
+      <p>Tool for comparing AI responses and revisiting branches of a conversation. Worked on response streaming, context compression and local storage in a team of five.</p>
+    </div>
+  </div>
+
+  <h2>Essays</h2>
+  <div class="row">
+    <div class="entry">
+      <p id="color" data-row="Philosophy" data-label="Color" data-start="2026-12"><a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/writing/conceptual-omission/"><mark>Conceptual Omission</mark></a>, 2026</p>
+      <p id="nietzsche" data-row="Philosophy" data-label="Nietzsche" data-start="2025-12"><a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/writing/self-control/">Is Self-control the Will’s Deception? A Critique of Nietzsche’s Master Morality</a>, 2025</p>
+      <p id="plato" data-row="Philosophy" data-label="Plato" data-start="2025-10"><a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/writing/failure-of-the-form/">Failure of the Form: A Refutation of Plato’s Form of Justice</a>, 2025</p>
+    </div>
+    <aside>The first is a paper about color without a single picture in it. If you’d rather have pictures, my <a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/">other homepage</a> is a desk covered in records, books and films.</aside>
+  </div>
+
+  <section class="timeline needs-js" aria-labelledby="timeline">
+    <h2 id="timeline">Timeline</h2>
+    <p class="note">Finished work rings for a while and settles. What I’m still doing keeps going.</p>
+    <div class="strip">
+      <div class="chart" id="chart" data-rows="Robotics, Machine learning, Research, Philosophy"><canvas id="signal" aria-hidden="true"></canvas></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="car.js"></script>
+<script src="timeline.js"></script>
+<script>
+  const notes = document.getElementById('notes')
+  notes.addEventListener('click', () => {
+    const hidden = document.getElementById('page').classList.toggle('plain')
+    notes.textContent = hidden ? 'Show my notes' : 'Hide my notes'
+  })
+  document.getElementById('print').addEventListener('click', () => print())
+</script>
+</body>
+</html>

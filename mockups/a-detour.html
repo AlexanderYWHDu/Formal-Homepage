@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alexander Du</title>
+<style>
+@font-face{font-family:Overpass;src:url(fonts/overpass.woff2) format("woff2");font-weight:100 900}
+:root{--ground:#f2f4f8;--ink:#182038;--soft:#56607a;--path:#c4127a;--near:#8fd6df;--line:#cdd4e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.55 Overpass,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration-color:var(--path);text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{color:var(--path)}
+:focus-visible{outline:3px solid var(--path);outline-offset:3px}
+.map{position:relative;height:min(58vh,560px);min-height:380px;overflow:hidden;border-bottom:1px solid var(--line);cursor:crosshair;touch-action:manipulation}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.map h1{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;text-align:center;font-weight:800;font-size:12.4vw;line-height:1;letter-spacing:-.03em;color:var(--ink);pointer-events:none;white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.under{display:flex;justify-content:space-between;gap:24px;padding-top:14px;color:var(--soft);font-size:16px}
+.under p{margin:0;max-width:62ch}
+button{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--path);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;white-space:nowrap}
+.intro{padding:56px 0 24px;display:grid;grid-template-columns:200px 1fr;gap:0 40px}
+.intro .say{grid-column:2;font-size:30px;line-height:1.35;font-weight:400;margin:0;max-width:30em;letter-spacing:-.01em}
+.intro .links{grid-column:2;margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 28px}
+.todo{color:var(--soft)}
+section{display:grid;grid-template-columns:200px 1fr;gap:0 40px;padding:36px 0;border-top:1px solid var(--line)}
+h2{font-size:22px;font-weight:700;margin:0;line-height:1.3}
+.item{display:grid;grid-template-columns:1fr 150px;gap:0 32px;margin-bottom:26px}
+.item:last-child{margin-bottom:0}
+.item h3{margin:0;font-size:20px;font-weight:700;line-height:1.35}
+.item .when{color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+.item p{margin:4px 0 0;max-width:64ch;grid-column:1}
+.plain{margin:0;max-width:64ch}
+footer{padding:28px 0 64px;border-top:1px solid var(--line);color:var(--soft)}
+@media(max-width:760px){
+ body{font-size:17px}.wrap{padding:0 20px}
+ .map{min-height:340px;height:48vh}.map h1{white-space:normal;font-size:19vw;line-height:1.25}
+ .under{flex-direction:column;align-items:flex-start;gap:8px;padding-top:12px}
+ .intro,section{grid-template-columns:1fr;gap:14px}.intro .say,.intro .links{grid-column:1}.intro .say{font-size:24px}
+ .item{grid-template-columns:1fr}.item .when{text-align:left;order:-1}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="map" id="map"><canvas id="c" aria-hidden="true"></canvas><h1 id="name">Alexander Du</h1></div>
+  <div class="wrap under">
+    <p id="status">My name is the obstacle. Click anywhere and the car plans a way around it. It can’t turn on the spot, so sometimes it has to back up.</p>
+    <button id="go" type="button">Pick a spot for it</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <p class="say">I study computer science and systems engineering at Washington University in St. Louis. I want to work on robot learning, motion planning and control.</p>
+    <ul class="links">
+      <li><a href="https://github.com/AlexanderYWHDu">GitHub</a></li>
+      <li class="todo">CV (PDF to add)</li><li class="todo">Email (to add)</li>
+    </ul>
+  </div>
+  <section><h2>Research</h2><div>
+    <div class="item"><h3>Seáñez Lab, undergraduate research assistant</h3><span class="when">Sep 2026 to now</span>
+      <p>A noninvasive brain–spine interface that times spinal cord stimulation to the intention to move. I assist with EEG and EMG recordings, analyze mu and beta band power in MATLAB, detect movement onset with linear discriminant analysis, and help bring the decoder into the lab’s new real-time software. Advisor: Prof. Ismael Seáñez.</p></div>
+  </div></section>
+  <section><h2>Robots</h2><div>
+    <div class="item"><h3><a href="https://github.com/AlexanderYWHDu/Learning-ROS2">A car that finds its own way home</a></h3><span class="when">Dec 2026 to now</span>
+      <p>An Ackermann-steered car has to explore a home without a map, visit three stations in the order B, A, C, and drive back. The delivery run works in simulation. On the real car, lidar and the stopping decision work; it hasn’t driven itself yet.</p></div>
+    <div class="item"><h3><a href="https://github.com/AlexanderYWHDu/Ackerman-Dynamics-and-Control">Ackermann car: dynamics, control and SLAM</a></h3><span class="when">Dec 2026</span>
+      <p>Notes with full derivations, from the bicycle model to LQR, MPC and hybrid A*, with a simulator that runs in the browser.</p></div>
+    <div class="item"><h3><a href="https://github.com/AlexanderYWHDu/ROS2-Tutorial">An interactive ROS 2 course</a></h3><span class="when">Dec 2026 to now</span>
+      <p>Lessons in Chinese and English that run in the browser: try a demo, read the code, then change it to finish a task.</p></div>
+    <div class="item"><h3><a href="https://github.com/eericzhuang/HackWashU-Fly-Me-to-the-Moon">Terminator</a></h3><span class="when">Sep 2026</span>
+      <p>Reads the marks a pen leaves on the page underneath. Four low lights, four phone photos, and photometric stereo to recover the grooves. Team project for HackWashU.</p></div>
+  </div></section>
+  <section><h2>Machine learning</h2><div>
+    <div class="item"><h3><a href="https://github.com/AlexanderYWHDu/Induction_Head">Induction heads in GPT-2 small</a></h3><span class="when">Jul 2026</span>
+      <p>Locates the circuit that lets the model repeat a pattern it has already seen: one previous-token head feeding five induction heads. Removing the five raises loss on repeated text from 0.48 to 5.4.</p></div>
+    <div class="item"><h3>Predicting wine quality</h3><span class="when">Dec 2026</span>
+      <p>A neural network, an SVM and a random forest compared with nested cross-validation on six unbalanced classes. Course project with two classmates.</p></div>
+    <div class="item"><h3>Dialogue Divergence Tree</h3><span class="when">Mar 2026</span>
+      <p>Compare AI responses and go back to earlier branches of a conversation. I worked on response streaming, context compression and local storage in a team of five. HackWashU finalist.</p></div>
+  </div></section>
+  <section><h2>Education</h2><div>
+    <div class="item"><h3>Washington University in St. Louis</h3><span class="when">Until May 2029</span>
+      <p>McKelvey School of Engineering. Double major in Computer Science and Systems Science &amp; Engineering. GPA 3.96/4.00.</p>
+      <p>Courses so far include machine learning, data structures and algorithms, probability, statistics, matrix algebra, foundations of higher mathematics, and philosophy of mind.</p></div>
+  </div></section>
+  <section><h2>Essays</h2><div><p class="plain">
+    <a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/writing/conceptual-omission/">Conceptual Omission</a>, on why it seems you have to see a color to know it.
+    <a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/writing/self-control/">Is Self-control the Will’s Deception?</a>, on Nietzsche.
+    <a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/writing/failure-of-the-form/">Failure of the Form</a>, on Plato.</p></div></section>
+  <footer>I also keep <a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/">a less formal homepage</a>, with records, books and films.</footer>
+</main>
+<script>
+(()=>{
+const box=document.getElementById('map'),cv=document.getElementById('c'),g=cv.getContext('2d'),h1=document.getElementById('name'),status=document.getElementById('status');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C=6,TH=32,CLEAR=9;let W,H,nx,ny,dist,base,R,car,path=[],pos=0,last=0,raf=0,goal;
+function setup(){
+  W=box.clientWidth;H=box.clientHeight;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+  R=W<760?24:38;nx=Math.ceil(W/C);ny=Math.ceil(H/C);
+  // draw the heading exactly where the page shows it, and use its pixels as walls
+  const o=document.createElement('canvas');o.width=W;o.height=H;const q=o.getContext('2d',{willReadFrequently:true}),s=getComputedStyle(h1);
+  q.font=`${s.fontWeight} ${s.fontSize} Overpass`;q.letterSpacing=s.letterSpacing;q.textBaseline='alphabetic';
+  const rg=document.createRange(),t=h1.firstChild,b0=box.getBoundingClientRect();let words=[...t.data.matchAll(/\S+/g)];
+  for(const w of words){rg.setStart(t,w.index);rg.setEnd(t,w.index+w[0].length);const r=rg.getBoundingClientRect(),m=q.measureText(w[0]);
+    const asc=m.fontBoundingBoxAscent,des=m.fontBoundingBoxDescent;q.fillText(w[0],r.left-b0.left,r.top-b0.top+(r.height-(asc+des))/2+asc);}
+  const px=q.getImageData(0,0,W,H).data;dist=new Float32Array(nx*ny).fill(1e6);
+  for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(px[(y*W+x)*4+3]>90)dist[((y/C)|0)*nx+((x/C)|0)]=0;
+  const rl=(i,j,a,b,c)=>{if(a>=0&&a<nx&&b>=0&&b<ny){const v=dist[b*nx+a]+c;if(v<dist[j*nx+i])dist[j*nx+i]=v}};
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){rl(i,j,i-1,j,C);rl(i,j,i,j-1,C);rl(i,j,i-1,j-1,C*1.41);rl(i,j,i+1,j-1,C*1.41)}
+  for(let j=ny-1;j>=0;j--)for(let i=nx-1;i>=0;i--){rl(i,j,i+1,j,C);rl(i,j,i,j+1,C);rl(i,j,i+1,j+1,C*1.41);rl(i,j,i-1,j+1,C*1.41)}
+  base=document.createElement('canvas');base.width=W;base.height=H;const b=base.getContext('2d');
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const v=dist[j*nx+i];if(v>54)continue;const a=v<=CLEAR+3?.62:.5*Math.pow(1-(v-CLEAR)/48,1.6);if(a>.02){b.fillStyle=`rgba(143,214,223,${a})`;b.fillRect(i*C,j*C,C-1,C-1)}}
+}
+const free=(x,y)=>x>12&&y>12&&x<W-12&&y<H-12&&dist[((y/C)|0)*nx+((x/C)|0)]>CLEAR;
+function heap(){const k=[],v=[];return{get n(){return k.length},push(a,b){let i=k.length;k.push(a);v.push(b);while(i){const p=(i-1)>>1;if(k[p]<=a)break;k[i]=k[p];v[i]=v[p];i=p}k[i]=a;v[i]=b},pop(){const r=v[0],a=k.pop(),b=v.pop(),n=k.length;if(n){let i=0;for(;;){let c=2*i+1;if(c>=n)break;if(c+1<n&&k[c+1]<k[c])c++;if(k[c]>=a)break;k[i]=k[c];v[i]=v[c];i=c}k[i]=a;v[i]=b}return r}}}
+function field(tx,ty){const f=new Float32Array(nx*ny).fill(Infinity),q=heap(),s=((ty/C)|0)*nx+((tx/C)|0);f[s]=0;q.push(0,s);
+  while(q.n){const u=q.pop(),i=u%nx,j=(u/nx)|0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){if(!a&&!b)continue;const x=i+a,y=j+b;if(x<0||y<0||x>=nx||y>=ny)continue;const w=y*nx+x;if(dist[w]<=CLEAR)continue;const c=f[u]+C*(a&&b?1.414:1)*(1+Math.max(0,24-dist[w])/30);if(c<f[w]){f[w]=c;q.push(c,w)}}}return f}
+// Hybrid A*: search over position and heading, using only arcs the car can really drive
+function plan(s,t){const f=field(t.x,t.y),L=C*1.6,seen=new Set,q=heap(),key=(x,y,a)=>(((y/C)|0)*nx+((x/C)|0))*TH+((Math.round(a/(2*Math.PI)*TH)%TH+TH)%TH);
+  q.push(0,{x:s.x,y:s.y,a:s.a,g:0,d:1,k:0,p:null});let n=0;
+  while(q.n&&n++<160000){const u=q.pop(),id=key(u.x,u.y,u.a);if(seen.has(id))continue;seen.add(id);
+    if(Math.hypot(u.x-t.x,u.y-t.y)<C*1.5){const r=[];for(let e=u;e;e=e.p)r.push(e);return r.reverse()}
+    for(const d of[1,-1])for(const k of[-1,0,1]){const da=d*L*k/R,m=u.a+da/2,x=u.x+d*L*Math.cos(m),y=u.y+d*L*Math.sin(m);if(!free(x,y))continue;const a=u.a+da;if(!free(x+9*Math.cos(a),y+9*Math.sin(a)))continue;
+      const h=f[((y/C)|0)*nx+((x/C)|0)];if(h===Infinity||seen.has(key(x,y,a)))continue;
+      const c=u.g+L*(d<0?1.7:1)*(1+Math.max(0,24-dist[((y/C)|0)*nx+((x/C)|0)])/30)+(d!==u.d?26:0)+Math.abs(k-u.k)*5+Math.abs(k)*1.2;q.push(c+1.25*h,{x,y,a,g:c,d,k,p:u})}}
+  return null}
+function trace(a,b){g.beginPath();for(let i=a;i<=b&&i<path.length;i++)i===a?g.moveTo(path[i].x,path[i].y):g.lineTo(path[i].x,path[i].y);g.stroke()}
+function draw(){g.clearRect(0,0,W,H);g.drawImage(base,0,0,W,H);
+  if(path.length>1){g.lineWidth=2.5;g.lineJoin=g.lineCap='round';for(let i=1;i<path.length;){let j=i;while(j<path.length&&path[j].d===path[i].d)j++;g.strokeStyle='#c4127a';g.setLineDash(path[i].d<0?[2,6]:[]);trace(i-1,j-1);i=j}g.setLineDash([])}
+  if(goal){g.strokeStyle='#c4127a';g.lineWidth=2.5;g.beginPath();g.arc(goal.x,goal.y,9,0,7);g.stroke()}
+  g.save();g.translate(car.x,car.y);g.rotate(car.a);g.fillStyle='#182038';for(const[x,y,s]of[[-8,-8,0],[-8,8,0],[8,-8,1],[8,8,1]]){g.save();g.translate(x,y);if(s)g.rotate((car.k||0)*.5);g.fillRect(-4,-2,8,4);g.restore()}
+  g.fillStyle='#c4127a';g.beginPath();g.roundRect(-14,-7,28,14,4);g.fill();g.fillStyle='#fff';g.fillRect(3,-5,5,10);g.restore()}
+function step(t){const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;pos+=dt*20;const i=Math.min(path.length-1,pos|0),j=Math.min(path.length-1,i+1),f=Math.min(1,pos-i),a=path[i],b=path[j];
+  car={x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,a:a.a+(b.a-a.a)*f,k:b.k};draw();if(pos<path.length-1)raf=requestAnimationFrame(step);else raf=0}
+function send(x,y){if(!free(x,y)){status.textContent='That spot is too close to the letters. Try one with a little more room.';return false}
+  const p=plan(car,{x,y});if(!p){status.textContent='No route there within its turning circle. Try somewhere else.';return false}
+  goal={x,y};path=p;pos=0;const back=p.filter(e=>e.d<0).length;status.textContent=back?'Found a way. The dotted part is where it has to reverse.':'Found a way without reversing. Click somewhere else to send it on.';
+  cancelAnimationFrame(raf);if(calm){car={...p[p.length-1]};draw()}else{last=performance.now();raf=requestAnimationFrame(step)}return true}
+function random(){for(let i=0;i<40;i++){const x=30+Math.random()*(W-60),y=30+Math.random()*(H-60);if(free(x,y)&&dist[((y/C)|0)*nx+((x/C)|0)]>16&&Math.hypot(x-car.x,y-car.y)>W/4&&send(x,y))return}}
+function start(){cancelAnimationFrame(raf);raf=0;setup();path=[];goal=null;car={x:W*.05+16,y:H-34,a:0,k:0};draw();const keep=status.textContent;send(W*.93,H*.13);status.textContent=keep}
+box.addEventListener('click',e=>{const r=box.getBoundingClientRect();send(e.clientX-r.left,e.clientY-r.top)});
+document.getElementById('go').onclick=random;
+let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;start()}});
+document.fonts.load('800 100px Overpass').then(start);
+})();
+</script>
+</body>
+</html>

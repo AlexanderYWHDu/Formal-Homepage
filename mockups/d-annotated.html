@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alexander Du</title>
+<style>
+@font-face{font-family:STIX Two Text;src:url(fonts/stix.woff2) format("woff2");font-weight:400 700}
+@font-face{font-family:STIX Two Text;src:url(fonts/stix-i.woff2) format("woff2");font-weight:400 700;font-style:italic}
+:root{--ink:#111;--soft:#5a5a5a;--pen:#1a45c8;--wash:#e6ecff}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.5 "STIX Two Text","Times New Roman",serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+.page{max-width:1160px;margin:0 auto;padding:56px 32px 72px}
+.row{display:grid;grid-template-columns:minmax(0,660px) minmax(0,1fr);gap:0 64px}
+h1{font-size:44px;font-weight:500;line-height:1.1;letter-spacing:-.01em;margin:0 0 8px}
+.head p{margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}
+button{font:inherit;color:var(--pen);background:none;border:0;padding:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+.todo{color:var(--soft)}
+h2{font-size:22px;font-weight:600;margin:34px 0 12px;padding-bottom:4px;border-bottom:1px solid var(--ink);line-height:1.3}
+h3{font-size:18px;font-weight:600;margin:0;display:flex;justify-content:space-between;gap:20px;line-height:1.45}
+h3 b{font-weight:inherit}h3 span{font-weight:400;white-space:nowrap}
+.e{padding-bottom:16px}
+.e p{margin:2px 0 0}
+.k{text-decoration:underline;text-decoration-color:var(--pen);text-decoration-thickness:1.5px;text-underline-offset:4px;transition:background .15s}
+aside{position:relative;color:var(--pen);font-style:italic;font-size:19px;line-height:1.42;padding:0 0 18px 0}
+aside.first{font-size:25px;line-height:1.35;padding-top:4px}
+aside::before{content:"";position:absolute;left:-52px;top:.72em;width:38px;border-top:1.5px solid var(--pen)}
+.h aside::before{display:none}
+.row:hover .k{background:var(--wash)}
+.bare aside{visibility:hidden}.bare .k{text-decoration-color:transparent}.bare .row:hover .k{background:none}
+@media(max-width:860px){.page{padding:32px 20px 56px}.row{grid-template-columns:1fr}aside{margin:0 0 20px;padding:0 0 0 18px;border-left:1.5px solid var(--pen)}aside::before{display:none}aside.first{font-size:21px;margin-top:20px}.bare aside{display:none}h3{flex-wrap:wrap;gap:0 16px}}
+@media print{@page{margin:12mm 16mm}body{font-size:10pt;line-height:1.3}.page{padding:0;max-width:none}.row{display:block}aside,button,.noprint{display:none!important}.k{text-decoration:none}h1{font-size:23pt}h2{font-size:12.5pt;margin:8pt 0 4pt}h3{font-size:10.8pt}.e{padding-bottom:4pt;break-inside:avoid}a{text-decoration:none}}
+</style>
+</head>
+<body>
+<main class="page" id="page">
+  <div class="row h"><header class="head"><h1>Alexander Du</h1>
+    <p>Computer Science and Systems Science &amp; Engineering<br>Washington University in St. Louis</p>
+    <p class="bar"><a href="https://github.com/AlexanderYWHDu">github.com/AlexanderYWHDu</a><span class="todo noprint">Email (to add)</span><button id="t" type="button" aria-pressed="false">Hide my notes</button><button id="p" type="button">Print the CV</button></p></header>
+    <aside class="first">The black text is my CV. The blue is what I’d add if you asked. It prints without the blue.</aside></div>
+
+  <div class="row"><div><h2>Interests</h2><div class="e"><p>Robot learning, motion planning and control.</p></div></div></div>
+
+  <div class="row"><div><h2>Education</h2></div></div>
+  <div class="row"><div class="e"><h3>Washington University in St. Louis <span>Expected May 2029</span></h3>
+    <p>McKelvey School of Engineering. Double major in Computer Science and Systems Science &amp; Engineering. GPA 3.96/4.00.</p>
+    <p>Selected courses: Machine Learning and Pattern Classification, Data Structures and Algorithms, Probability, Statistics and Data Analysis, Matrix Algebra, Foundations of Higher Mathematics, <span class="k">Philosophy of Mind</span>.</p></div>
+    <aside>Also on the transcript: Great Philosophers, linguistics, psychology and a class on punishment. The essays are at the end.</aside></div>
+
+  <div class="row"><div><h2>Research</h2></div></div>
+  <div class="row"><div class="e"><h3>Undergraduate Research Assistant, Seáñez Lab <span>Sep 2026 – Present</span></h3>
+    <p>Department of Biomedical Engineering. Advisor: Prof. Ismael Seáñez.</p>
+    <p>Assist with EEG and EMG recordings for a noninvasive brain–spine interface designed to <span class="k">time spinal cord stimulation</span> to movement intent. Analyze mu and beta band power in MATLAB and detect movement onset with linear discriminant analysis. Help integrate the decoder into the lab’s new software for real-time testing.</p></div>
+    <aside>Timing is the whole problem. The decoder has to notice that someone means to move early enough for the stimulation to be of use.</aside></div>
+
+  <div class="row"><div><h2>Projects</h2></div></div>
+  <div class="row"><div class="e"><h3><a href="https://github.com/AlexanderYWHDu/Learning-ROS2">Autonomous home exploration with an Ackermann car</a> <span>Dec 2026 – Present</span></h3>
+    <p>ROS 2 car that explores an unmapped home, visits three stations in a set order, and returns. Localization and delivery working in simulation; lidar sensing and <span class="k">stop decisions verified on the real car</span>.</p></div>
+    <aside>Verified as in: it knows when it should stop. It hasn’t driven itself yet, so stopping has been easy.</aside></div>
+  <div class="row"><div class="e"><h3><a href="https://github.com/AlexanderYWHDu/Ackerman-Dynamics-and-Control">Ackermann car: dynamics, control and SLAM</a> <span>Dec 2026</span></h3>
+    <p>Notes site with full derivations of modeling, LQR, MPC, planning and SLAM, and an interactive simulator. Also wrote an <a href="https://github.com/AlexanderYWHDu/ROS2-Tutorial">interactive ROS 2 course</a> in <span class="k">Chinese and English</span>.</p></div>
+    <aside>There’s a racing game in the notes. You can drive with the keyboard, or write the driver.</aside></div>
+  <div class="row"><div class="e"><h3><b><a href="https://github.com/eericzhuang/HackWashU-Fly-Me-to-the-Moon">Terminator</a>, HackWashU</b> <span>Sep 2026</span></h3>
+    <p>Recovers handwriting from the grooves a pen leaves on the page below, using four grazing lights, phone photos and photometric stereo. Team project.</p></div>
+    <aside>The name is the line between day and night on the Moon, where low sunlight makes the craters visible.</aside></div>
+  <div class="row"><div class="e"><h3><a href="https://github.com/AlexanderYWHDu/Induction_Head">Induction heads in GPT-2 small</a> <span>Jul 2026</span></h3>
+    <p>Located the induction circuit and checked it <span class="k">five independent ways</span>. Ablating five heads raises loss on repeated text from 0.48 to 5.4.</p></div>
+    <aside>Two things didn’t work. Removing heads one at a time doesn’t reliably show which ones matter, and the weights alone won’t tell you what’s being copied. Both are in the write-up.</aside></div>
+  <div class="row"><div class="e"><h3>Predicting red wine quality <span>Dec 2026</span></h3>
+    <p>Neural network, SVM and random forest compared with nested cross-validation on six unbalanced classes. Best test accuracy <span class="k">57.7%</span>. Course project with two classmates.</p></div>
+    <aside>Guessing 5 for every wine gets you 42.6%.</aside></div>
+  <div class="row"><div class="e"><h3>Dialogue Divergence Tree, HackWashU finalist <span>Mar 2026</span></h3>
+    <p>Tool for comparing AI responses and revisiting branches of a conversation. Worked on response streaming, context compression and local storage in a team of five.</p></div></div>
+
+  <div class="row"><div><h2>Essays</h2></div></div>
+  <div class="row"><div class="e">
+    <p><a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/writing/conceptual-omission/"><span class="k">Conceptual Omission</span></a>, 2026</p>
+    <p><a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/writing/self-control/">Is Self-control the Will’s Deception? A Critique of Nietzsche’s Master Morality</a>, 2025</p>
+    <p><a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/writing/failure-of-the-form/">Failure of the Form: A Refutation of Plato’s Form of Justice</a>, 2025</p></div>
+    <aside>The first is a paper about color without a single picture in it. If you’d rather have pictures, my <a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/">other homepage</a> is a desk covered in records, books and films.</aside></div>
+</main>
+<script>
+const t=document.getElementById('t'),pg=document.getElementById('page');
+t.onclick=()=>{const b=pg.classList.toggle('bare');t.textContent=b?'Show my notes':'Hide my notes';t.setAttribute('aria-pressed',b)};
+document.getElementById('p').onclick=()=>print();
+</script>
+</body>
+</html>

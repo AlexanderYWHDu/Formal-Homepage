@@ -1,0 +1,115 @@
+@font-face {
+  font-family: 'STIX Two Text';
+  src: url(fonts/stix-two-text.woff2) format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'STIX Two Text';
+  src: url(fonts/stix-two-text-italic.woff2) format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --ink: #111;
+  --soft: #5a5a5a;
+  --unseen: #8b909c; /* letters that the car hasn’t found yet */
+  --grid: #e4e4e4;
+  --pen: #1a45c8;
+  --wash: #e6ecff;
+  --side: 32px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 18px/1.5 'STIX Two Text', 'Times New Roman', serif; }
+p { margin: 0; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+button { padding: 0; border: 0; background: none; color: var(--pen); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+a:hover, button:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
+html:not(.js) .needs-js { display: none; }
+
+/* The car */
+.map { position: relative; height: min(46vh, 400px); min-height: 300px; overflow: hidden; }
+.js .map { cursor: crosshair; touch-action: manipulation; }
+.map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+h1 { position: absolute; top: 50%; right: 0; left: 0; margin: 0; transform: translateY(-52%); font-size: min(12.6vw, 30vh); font-weight: 600; line-height: 1; letter-spacing: -0.02em; text-align: center; white-space: nowrap; pointer-events: none; }
+.js h1 { color: var(--unseen); }
+.js h1.seen { color: var(--ink); transition: color 0.8s; }
+.tip { display: flex; justify-content: space-between; gap: 24px; max-width: 1160px; margin: 0 auto; padding: 10px var(--side) 0; color: var(--pen); font-style: italic; }
+.tip button { font-style: normal; white-space: nowrap; }
+
+/* The CV on the left, the notes on the right */
+main { max-width: 1160px; margin: 0 auto; padding: 40px var(--side) 72px; --cv: 660px; }
+.row { display: grid; grid-template-columns: minmax(0, var(--cv)) minmax(0, 1fr); gap: 0 64px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 10px; }
+h2 { max-width: var(--cv); margin: 34px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--ink); font-size: 22px; font-weight: 600; line-height: 1.3; }
+h3 { display: flex; justify-content: space-between; gap: 20px; margin: 0; font-size: 18px; font-weight: 600; line-height: 1.45; }
+h3 b { font-weight: inherit; }
+h3 span { font-weight: 400; white-space: nowrap; }
+.entry { padding-bottom: 16px; }
+.entry p { margin-top: 2px; }
+.entry, .entry p { scroll-margin-top: 24px; }
+.entry:target, .entry p:target { background: var(--wash); box-shadow: 0 0 0 8px var(--wash); }
+
+aside, .note { color: var(--pen); font-size: 19px; font-style: italic; line-height: 1.42; }
+aside { position: relative; padding-bottom: 18px; }
+aside::before { position: absolute; top: 0.72em; left: -52px; width: 38px; border-top: 1.5px solid var(--pen); content: ''; }
+aside.first { font-size: 25px; line-height: 1.35; }
+aside.first::before { display: none; }
+mark { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: background 0.15s; }
+.row:hover mark { background: var(--wash); }
+.plain aside { visibility: hidden; }
+.plain .note { display: none; }
+.plain mark { background: none; text-decoration-color: transparent; }
+
+/* The timeline */
+.timeline h2 { max-width: none; }
+.strip { position: relative; margin-top: 14px; overflow-x: auto; }
+.chart { position: relative; }
+.chart canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* White, so that it covers the chart when that scrolls past */
+.names { position: absolute; z-index: 1; width: 150px; height: 100%; background: #fff; font-weight: 600; line-height: 1.2; }
+.names span { position: absolute; padding-right: 8px; transform: translateY(-50%); }
+.event { position: absolute; padding: 0 4px; background: #fff; font-size: 16px; line-height: 1.3; text-decoration: none; white-space: nowrap; }
+.event:hover, .event:focus-visible { color: var(--pen); text-decoration: underline; }
+.date { position: absolute; bottom: 0; color: var(--soft); font-size: 15px; white-space: nowrap; }
+
+@media (max-width: 1000px) {
+  :root { --side: 20px; }
+  .map { height: 34vh; min-height: 250px; }
+  h1 { font-size: 12.8vw; }
+  .tip { flex-direction: column; align-items: flex-start; gap: 4px; }
+  main { padding-top: 28px; padding-bottom: 56px; --cv: none; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  h3 { flex-wrap: wrap; gap: 0 16px; }
+  aside { margin-bottom: 20px; padding: 0 0 0 18px; border-left: 1.5px solid var(--pen); }
+  aside::before { display: none; }
+  aside.first { margin-top: 20px; font-size: 21px; }
+  .plain aside { display: none; }
+  .names { width: 92px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js h1.seen, mark { transition: none; }
+}
+
+/* On paper: the CV alone, on one page */
+@media print {
+  @page { margin: 12mm 16mm; }
+  body { font-size: 10pt; line-height: 1.3; }
+  aside, button, .tip, .timeline, .map canvas { display: none !important; }
+  .map { position: static; height: auto; min-height: 0; overflow: visible; }
+  .js h1, h1 { position: static; margin: 0 0 4pt; transform: none; color: var(--ink); font-size: 23pt; letter-spacing: -0.01em; text-align: left; }
+  main { max-width: none; padding: 0; --cv: none; }
+  .row { display: block; }
+  h2 { margin: 8pt 0 4pt; font-size: 12.5pt; }
+  h3 { font-size: 10.8pt; }
+  .entry { padding-bottom: 4pt; break-inside: avoid; }
+  .entry:target, .entry p:target { background: none; box-shadow: none; }
+  .links { margin-top: 0; }
+  a, mark { text-decoration: none; }
+}
