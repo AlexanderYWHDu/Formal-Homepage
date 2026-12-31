@@ -35,8 +35,8 @@
     <div class="about">
       <p>Computer Science and Systems Science &amp; Engineering<br>Washington University in St. Louis</p>
       <p class="links">
+        <a href="mailto:alexanderyouwenhandu@outlook.com">alexanderyouwenhandu@outlook.com</a>
         <a href="https://github.com/AlexanderYWHDu">github.com/AlexanderYWHDu</a>
-        <!-- <a href="mailto:NAME@example.com">NAME@example.com</a> -->
         <button class="needs-js" id="notes" type="button">Hide my notes</button>
         <button class="needs-js" id="print" type="button">Print the CV</button>
       </p>
@@ -56,7 +56,7 @@
       <p>McKelvey School of Engineering. Double major in Computer Science and Systems Science &amp; Engineering. GPA&nbsp;3.96/4.00.</p>
       <p>Selected courses: Machine Learning and Pattern Classification, Data Structures and Algorithms, Probability, Statistics and Data Analysis, Matrix Algebra, Foundations of Higher Mathematics, <mark>Philosophy of Mind</mark>.</p>
     </div>
-    <aside>Also on the transcript: Great Philosophers, linguistics, psychology and a class on punishment. The essays are further down.</aside>
+    <aside>Also on the transcript: Great Philosophers, linguistics, psychology and a class on punishment. What I wrote for the philosophy classes is further down.</aside>
   </div>
 
   <h2>Research</h2>
@@ -64,25 +64,19 @@
     <div class="entry" id="lab" data-row="Research" data-label="Seáñez Lab" data-start="2026-09" data-end="now">
       <h3>Undergraduate Research Assistant, Seáñez Lab <span>Sep 2026 – Present</span></h3>
       <p>Department of Biomedical Engineering. Advisor: Prof. Ismael Seáñez.</p>
-      <p>Assist with EEG and EMG recordings for a noninvasive brain–spine interface designed to <mark>time spinal cord stimulation</mark> to movement intent. Analyze mu and beta band power in MATLAB and detect movement onset with linear discriminant analysis. Help integrate the decoder into the lab’s new software for real-time testing.</p>
+      <p>Assist with EEG and EMG recordings for a noninvasive brain–spine interface designed to time spinal cord stimulation to movement intent. Analyze EEG power in MATLAB in the mu (8–12 Hz) and beta (13–30 Hz) bands, two rhythms over the motor cortex that weaken when a person moves or gets ready to move, and use it to detect movement onset with linear discriminant analysis. Help integrate the decoder into <mark>the lab’s new software</mark> for real-time testing.</p>
     </div>
-    <aside>Timing is the whole problem. The decoder has to notice that someone means to move early enough for the stimulation to be of use.</aside>
+    <aside>I like that this project needs neuroscience, signal processing, machine learning and engineering all at once. It has taught me a lot of DSP. Moving our analysis to the new software’s data format was harder than it sounds: EEG, muscle and motion data each come at their own rate, and a whole batch of samples shares one timestamp.</aside>
   </div>
 
   <h2>Projects</h2>
   <div class="row">
-    <div class="entry" id="exploration" data-row="Robotics" data-label="Car and notes" data-start="2026-12-23" data-end="now">
+    <div class="entry" id="exploration" data-row="Robotics" data-label="Ackermann car" data-start="2026-12-23" data-end="now">
       <h3><b><a href="https://github.com/AlexanderYWHDu/Learning-ROS2">Autonomous home exploration with an Ackermann car</a></b> <span>Dec 2026 – Present</span></h3>
       <p>ROS 2 car that explores an unmapped home, visits three stations in a set order, and returns. Localization and delivery working in simulation; lidar sensing and <mark>stop decisions verified on the real car</mark>.</p>
+      <p>To learn the theory for it, built a <a href="https://github.com/AlexanderYWHDu/Ackerman-Dynamics-and-Control">website on Ackermann dynamics, control and SLAM</a>, with full derivations and an interactive simulator, and an <a href="https://github.com/AlexanderYWHDu/ROS2-Tutorial">interactive ROS 2 course</a> in Chinese and English.</p>
     </div>
-    <aside>Verified as in: it knows when it should stop. It hasn’t driven itself yet, so stopping has been easy.</aside>
-  </div>
-  <div class="row">
-    <div class="entry" id="ackermann">
-      <h3><b><a href="https://github.com/AlexanderYWHDu/Ackerman-Dynamics-and-Control">Ackermann car: dynamics, control and SLAM</a></b> <span>Dec 2026</span></h3>
-      <p>Notes site with full derivations of modeling, LQR, MPC, planning and SLAM, and an <mark>interactive simulator</mark>. Also wrote an <a href="https://github.com/AlexanderYWHDu/ROS2-Tutorial">interactive ROS 2 course</a> in Chinese and English.</p>
-    </div>
-    <aside>There’s a racing game in the notes. You can drive with the keyboard, or write the driver.</aside>
+    <aside>Verified as in: it knows when it should stop. It hasn’t driven itself yet, so stopping has been easy. The website has a racing game in it. You can drive with the keyboard, or write the driver.</aside>
   </div>
   <div class="row">
     <div class="entry" id="terminator" data-row="Robotics" data-label="Terminator" data-start="2026-09-27">
@@ -100,8 +94,8 @@
   </div>
   <div class="row">
     <div class="entry" id="wine" data-row="Machine learning" data-label="Wine quality" data-start="2026-12-09" data-end="2026-12-14">
-      <h3>Predicting red wine quality <span>Dec 2026</span></h3>
-      <p>Neural network, SVM and random forest compared with nested cross-validation on six unbalanced classes. Best test accuracy <mark>57.7%</mark>. Course project with two classmates.</p>
+      <h3>Predicting red wine quality, ESE 4170 final project <span>Dec 2026</span></h3>
+      <p>For Introduction to Machine Learning and Pattern Classification, with two classmates. Neural network, SVM and random forest compared with nested cross-validation on six unbalanced classes. Best test accuracy <mark>57.7%</mark>.</p>
     </div>
     <aside>Guessing 5 for every wine gets you 42.6%.</aside>
   </div>
@@ -112,14 +106,15 @@
     </div>
   </div>
 
-  <h2>Essays</h2>
-  <div class="row">
+  <!-- In blue, because these are a personal interest and not part of the CV. They are not printed. -->
+  <h2 class="personal">Writings in Philosophy</h2>
+  <div class="row personal">
     <div class="entry">
-      <p id="color" data-row="Philosophy" data-label="Color" data-start="2026-12"><a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/writing/conceptual-omission/"><mark>Conceptual Omission</mark></a>, 2026</p>
+      <p id="color" data-row="Philosophy" data-label="Color" data-start="2026-12"><a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/writing/conceptual-omission/">Conceptual Omission</a>, 2026</p>
       <p id="nietzsche" data-row="Philosophy" data-label="Nietzsche" data-start="2025-12"><a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/writing/self-control/">Is Self-control the Will’s Deception? A Critique of Nietzsche’s Master Morality</a>, 2025</p>
       <p id="plato" data-row="Philosophy" data-label="Plato" data-start="2025-10"><a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/writing/failure-of-the-form/">Failure of the Form: A Refutation of Plato’s Form of Justice</a>, 2025</p>
     </div>
-    <aside>The first is a paper about color without a single picture in it. If you’d rather have pictures, my <a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/">other homepage</a> is a desk covered in records, books and films.</aside>
+    <aside>I wrote these for philosophy classes and because I enjoy it. They aren’t published papers. The first is about color and doesn’t have a single picture in it. If you’d rather have pictures, my <a href="https://alexanderywhdu.github.io/Personal-Homepage/ashore/en/">other homepage</a> is a desk covered in records, books and films.</aside>
   </div>
 
   <section class="timeline needs-js" aria-labelledby="timeline">

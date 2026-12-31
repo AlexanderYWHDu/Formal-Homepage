@@ -53,6 +53,7 @@ h3 span { font-weight: 400; white-space: nowrap; }
 .entry { padding-bottom: 16px; }
 .entry p { margin-top: 2px; }
 .entry, .entry p { scroll-margin-top: 24px; }
+.personal { color: var(--pen); border-color: var(--pen); }
 .entry:target, .entry p:target { background: var(--wash); box-shadow: 0 0 0 8px var(--wash); }
 
 aside, .note { color: var(--pen); font-size: 19px; font-style: italic; line-height: 1.42; }
@@ -101,7 +102,7 @@ mark { background: none; color: inherit; text-decoration: underline; text-decora
 @media print {
   @page { margin: 12mm 16mm; }
   body { font-size: 10pt; line-height: 1.3; }
-  aside, button, .tip, .timeline, .map canvas { display: none !important; }
+  aside, button, .tip, .personal, .timeline, .map canvas { display: none !important; }
   .map { position: static; height: auto; min-height: 0; overflow: visible; }
   .js h1, h1 { position: static; margin: 0 0 4pt; transform: none; color: var(--ink); font-size: 23pt; letter-spacing: -0.01em; text-align: left; }
   main { max-width: none; padding: 0; --cv: none; }
